@@ -1,0 +1,18 @@
+# databricks.yml - the main "instruction sheet" of the bundle
+
+bundle:
+  name: gas_supply_capacity_pipeline                   
+
+include:
+  - resources/*.yml           
+variables:                     
+  catalog:
+    description: Unity Catalog catalog (the building)
+    default: practice_cat_stag             
+
+targets:                        
+  dev:
+    mode: development           
+    default: true
+    workspace:
+      profile: gas            

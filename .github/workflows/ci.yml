@@ -1,0 +1,22 @@
+# .github/workflows/ci.yml - robot checks every pull request
+
+name: CI                                
+
+on:                                       
+  pull_request:
+    branches: [master]                     
+
+jobs:
+  validate:                               
+    runs-on: ubuntu-latest              
+    steps:
+      - uses: actions/checkout@v4          
+      - uses: databricks/setup-cli@v1.34.0 
+
+      - name: Create the gas login        
+        run: printf "[gas]\nhost = %s\ntoken = %s\n" "$DATABRICKS_HOST" "$DATABRICKS_TOKEN" > ~/.databrickscfg
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}    
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN}}   
+      - name: Validate bundle              
+        run: databricks bundle validate                          

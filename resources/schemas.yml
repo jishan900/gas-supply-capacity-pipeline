@@ -1,0 +1,26 @@
+# resources/schemas.yml - the 3 medallion rooms + the raw files box
+
+resources:
+  schemas:
+    gas_bronze:                                 
+      catalog_name: ${var.catalog}               
+      name: gas_bronze                          
+      comment: Raw data exactly as it arrived from the APIs
+
+    gas_silver:
+      catalog_name: ${var.catalog}                          
+      name: gas_silver
+      comment: Clean data                              
+
+    gas_gold:                                        
+      catalog_name: ${var.catalog} 
+      name: gas_gold
+      comment: Final neat and clean dataset use further use 
+
+  volumes:
+    raw_files:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.gas_bronze.name}  
+      name: raw_files
+      volume_type: MANAGED                       
+      comment: Raw JSON files from the ENTSOG and Open-Meteo APIs
